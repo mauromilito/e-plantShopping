@@ -12,6 +12,16 @@ function ProductList({ onHomeClick }) {
     const cartItems = useSelector(state => state.cart.items); // Access cart items from Redux store
     const totalQuantity = cartItems.reduce((total, item) => total + item.quantity, 0); // Calculate total quantity of items in the cart
 
+    useEffect(() => {
+    const updatedItems = {};
+
+    cartItems.forEach((item) => {
+        updatedItems[item.name] = true;
+    });
+
+    setAddedToCart(updatedItems);
+    }, [cartItems]);
+
 
     const plantsArray = [
         {
@@ -308,7 +318,7 @@ function ProductList({ onHomeClick }) {
           <div className="product-title">{plant.name}</div> {/* Display plant name */}
           {/* Display other plant details like description and cost */}
           <div className="product-description">{plant.description}</div> {/* Display plant description */}
-          <div className="product-cost">${plant.cost}</div> {/* Display plant cost */}
+          <div className="product-cost">{plant.cost}</div> {/* Display plant cost */}
           <button
             className="product-button"
             onClick={() => handleAddToCart(plant)} // Handle adding plant to cart
