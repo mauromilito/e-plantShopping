@@ -1,12 +1,16 @@
 import React, { useState, useEffect } from 'react';
 import './ProductList.css'
 import CartItem from './CartItem';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { addItem } from './CartSlice';
 function ProductList({ onHomeClick }) {
     const [showCart, setShowCart] = useState(false);
     const [showPlants, setShowPlants] = useState(false); // State to control the visibility of the About Us page
     const [addedToCart, setAddedToCart] = useState({});
+
+    const dispatch = useDispatch();
+    const cartItems = useSelector(state => state.cart.items); // Access cart items from Redux store
+    const totalQuantity = cartItems.reduce((total, item) => total + item.quantity, 0); // Calculate total quantity of items in the cart
 
 
     const plantsArray = [
@@ -308,8 +312,9 @@ function ProductList({ onHomeClick }) {
           <button
             className="product-button"
             onClick={() => handleAddToCart(plant)} // Handle adding plant to cart
+            disabled={addedToCart[plant.name]} // Disable button if plant is already added to cart
           >
-            Add to Cart
+            {addedToCart[plant.name] ? 'Added to Cart' : 'Add to Cart'} {/* Change button text based on whether the plant is added */}
           </button>
         </div>
       ))}
